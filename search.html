@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Flights</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body>
+
+<nav>
+    <h2>SkyFly</h2>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="search.html">Search Flights</a>
+        <a href="bookings.html">My Bookings</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h2>Find Your Flight</h2>
+
+    <form onsubmit="gotoResults(event)">
+        <input type="text" id="from" placeholder="From City" required>
+        <input type="text" id="to" placeholder="To City" required>
+        <input type="date" id="date" required>
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+<script>
+function gotoResults(e) {
+    e.preventDefault();
+    const from = document.getElementById("from").value;
+    const to = document.getElementById("to").value;
+    const date = document.getElementById("date").value;
+
+    window.location.href = `results.html?from=${from}&to=${to}&date=${date}`;
+}
+</script>
+
+</body>
+</html>

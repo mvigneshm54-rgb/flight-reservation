@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Bookings</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body>
+
+<nav>
+    <h2>SkyFly</h2>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="search.html">Search Flights</a>
+        <a href="bookings.html">My Bookings</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h2>My Bookings</h2>
+    <div id="list"></div>
+</div>
+
+<script>
+const bookings = getBookings();
+const flights = getFlights();
+
+let html = "";
+
+bookings.forEach(b => {
+    const f = flights.find(fl => fl.id == b.flightId);
+
+    html += `
+        <div class="card">
+            <h3>${b.name}</h3>
+            <p>${f.from} → ${f.to}</p>
+            <p>Date: ${f.date}</p>
+            <p>Flight: ${f.airline}</p>
+        </div>
+    `;
+});
+
+document.getElementById("list").innerHTML =
+    html || "<p>No bookings yet.</p>";
+</script>
+
+</body>
+</html>

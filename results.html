@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Flights</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body>
+
+<nav>
+    <h2>SkyFly</h2>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="search.html">Search Flights</a>
+        <a href="bookings.html">My Bookings</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h2>Available Flights</h2>
+    <div id="results"></div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const from = params.get("from");
+const to = params.get("to");
+const date = params.get("date");
+
+const list = getFlights().filter(f =>
+    f.from.toLowerCase() === from.toLowerCase() &&
+    f.to.toLowerCase() === to.toLowerCase() &&
+    f.date === date
+);
+
+let output = "";
+list.forEach(f => {
+    output += `
+        <div class="card">
+            <h3>${f.airline}</h3>
+            <p><strong>${f.from} → ${f.to}</strong></p>
+            <p>Date: ${f.date}</p>
+            <p>Time: ${f.depart} - ${f.arrive}</p>
+            <p>Price: ₹${f.price}</p>
+            <a href="book.html?id=${f.id}"><button>Book Now</button></a>
+        </div>
+    `;
+});
+
+document.getElementById("results").innerHTML =
+    output || "<p>No flights found.</p>";
+</script>
+
+</body>
+</html>
